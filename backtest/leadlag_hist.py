@@ -72,7 +72,7 @@ def main():
             if not 0.02 < e < 0.98:
                 continue
             rows.append(dict(thr=thr, city=r.city, date=r.date, filled=True, entry=e, won=won,
-                             pnl=100 * (won - e - FEE * e * (1 - e))))
+                             pnl=100 * (won - e - FEE * e * (1 - e)), dk=abs(r.dK), dp=r.dP, t=r.t, X=r.X))
     o = pd.DataFrame(rows)
     o.to_csv(os.path.join(D, "leadlag_hist.csv"), index=False)
 
